@@ -47,8 +47,8 @@ let package = Package(
         // 预编译的 SDK 本体。`import SRTC` 导入的就是它。
         .binaryTarget(
             name: "SRTC",
-            url: "https://repo.open.seastart.cn/repository/vcs-releases/rtc-swift-sdk-1.10.0.zip",
-            checksum: "250fe196ed4c1c5e5a614377de3bdb30e29272b480f03b3e0728e6d3b51646f2"
+            url: "https://repo.open.seastart.cn/repository/vcs-releases/rtc-swift-sdk-1.10.1.zip",
+            checksum: "b82013897588eb33ae2a89c205ff8bfdf3887365ee8dc4221ec64a3f71a94d87"
         ),
         // 中转 target。binaryTarget 自己不能声明 dependencies，所以套一层普通 target
         // 把 WebRTC 依赖传递给使用方 —— 否则每个接入方都得自己再写一遍 WebRTC 依赖。
@@ -64,14 +64,14 @@ let package = Package(
         // 与 SRTC 同 tag 发布，两侧线传协议因此始终匹配。
         .binaryTarget(
             name: "SRTCBroadcastKit",
-            url: "https://repo.open.seastart.cn/repository/vcs-releases/rtc-swift-broadcastkit-1.0.23.zip",
-            checksum: "cae190425c877b122a475b08d47a4d240667192295fae3bfe4be2434ef713900"
+            url: "https://repo.open.seastart.cn/repository/vcs-releases/rtc-swift-broadcastkit-1.0.24.zip",
+            checksum: "a3cb49cd66cecc4bb5d4eced6e9ca4beea8da5045e07487915fe79e3ecc5d7fd"
         ),
         // AI 降噪插件本体，动态链接 SRTC.framework（不含 SRTC 的代码）。与 SRTC 同 tag 发布。
         .binaryTarget(
             name: "SRTCDeepFilterNet",
-            url: "https://repo.open.seastart.cn/repository/vcs-releases/rtc-swift-deepfilternet-1.10.0.zip",
-            checksum: "48662c3c4ed5c2d0430227454dab19919db6a24136cdc7ab3195ae92acd0618e"
+            url: "https://repo.open.seastart.cn/repository/vcs-releases/rtc-swift-deepfilternet-1.10.1.zip",
+            checksum: "ae62ab3b2c118883997f49043551d7529f0a40a92f125bc74e8dd55e6f16bbbe"
         ),
         // 中转 target：把 SRTC（及 WebRTC）一并传递给只声明了降噪产品的接入方
         .target(

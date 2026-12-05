@@ -10,7 +10,7 @@
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/seastart/srtc-swift-sdk.git", from: "1.10.1"),
+    .package(url: "https://github.com/seastart/srtc-swift-sdk.git", from: "1.11.0"),
 ]
 ```
 
@@ -93,9 +93,27 @@ engine.audioCaptureProcessor = nil         // 卸载
 
 详细用法见文档站「AI 降噪」进阶实践页。
 
+## 视觉插件（可选，虚拟背景）
+
+`SRTCVisionKit` 产品提供虚拟背景（人像分割 + 背景虚化 / 替换），与 Web / Android / 鸿蒙同一份算法和模型，
+日后美颜等视觉能力也放在这里。iOS 与 macOS 都可用。给 App target 加依赖 `SRTCVisionKit`：
+
+```swift
+import SRTCVisionKit
+
+let vb = SRTCVirtualBackground.shared
+try vb.install()                      // 加载内置模型，百毫秒级，别放主线程
+engine.defaultVideoProcessors = [vb]  // 此后新建的摄像头轨道自动带上；未开启时零开销直通
+vb.setBlur(level: 5)                  // 或 vb.setBackgroundImage(image)
+try vb.setEnabled(true)
+```
+
+1.10.x 及更早虚拟背景内置在 `SRTC` 里（`engine.installVirtualBackground()` 等），1.11.0 起拆成本插件，
+迁移见文档站更新日志。
+
 ## 版本
 
-当前版本 **1.10.1**（`SRTCBroadcastKit` **1.0.24**，与本包同 tag 发布，
+当前版本 **1.11.0**（`SRTCBroadcastKit` **1.0.25**，与本包同 tag 发布，
 两者始终配套，不需要也不应该单独指定版本）。
 
 | 平台 | 最低版本 |
@@ -104,4 +122,4 @@ engine.audioCaptureProcessor = nil         // 卸载
 | macOS | 12.3 |
 | Xcode | 15.0 |
 
-虚拟背景只在 iOS 上提供（1.7.0 起 macOS 不再提供，1.4.0 ~ 1.6.x 的 macOS 下限是 14.0）。
+虚拟背景（`SRTCVisionKit`）1.11.0 起 iOS / macOS 都可用（1.7.0 ~ 1.10.x 仅 iOS，1.4.0 ~ 1.6.x 的 macOS 下限是 14.0）。

@@ -10,7 +10,7 @@
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/seastart/srtc-swift-sdk.git", from: "1.11.0"),
+    .package(url: "https://github.com/seastart/srtc-swift-sdk.git", from: "1.11.1"),
 ]
 ```
 
@@ -113,7 +113,7 @@ try vb.setEnabled(true)
 
 ## 版本
 
-当前版本 **1.11.0**（`SRTCBroadcastKit` **1.0.25**，与本包同 tag 发布，
+当前版本 **1.11.1**（`SRTCBroadcastKit` **1.0.26**，与本包同 tag 发布，
 两者始终配套，不需要也不应该单独指定版本）。
 
 | 平台 | 最低版本 |

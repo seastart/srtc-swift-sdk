@@ -53,8 +53,8 @@ let package = Package(
         // 预编译的 SDK 本体。`import SRTC` 导入的就是它。
         .binaryTarget(
             name: "SRTC",
-            url: "https://repo.open.seastart.cn/repository/vcs-releases/rtc-swift-sdk-1.11.1.zip",
-            checksum: "18fd4f36a53afaa935677fdaec180d87cdb36b685ecdb5d7133c4f08bb85f008"
+            url: "https://repo.open.seastart.cn/repository/vcs-releases/rtc-swift-sdk-1.11.2.zip",
+            checksum: "b0706f1c2b70894d9db9bf435594f52621bab9d5abe1c3a27fe2e5f14bb0f5a1"
         ),
         // 中转 target。binaryTarget 自己不能声明 dependencies，所以套一层普通 target
         // 把 WebRTC 依赖传递给使用方 —— 否则每个接入方都得自己再写一遍 WebRTC 依赖。
@@ -70,14 +70,14 @@ let package = Package(
         // 与 SRTC 同 tag 发布，两侧线传协议因此始终匹配。
         .binaryTarget(
             name: "SRTCBroadcastKit",
-            url: "https://repo.open.seastart.cn/repository/vcs-releases/rtc-swift-broadcastkit-1.0.26.zip",
-            checksum: "7372a789c9442ea63570024a0b677e7161ad6c1a13826d3e6f8b813745b29c58"
+            url: "https://repo.open.seastart.cn/repository/vcs-releases/rtc-swift-broadcastkit-1.0.27.zip",
+            checksum: "5f520045fc4e1dd90fd0ea7f98f36e8ea810f8e861d67680ef0c6ee69db815d0"
         ),
         // AI 降噪插件本体，动态链接 SRTC.framework（不含 SRTC 的代码）。与 SRTC 同 tag 发布。
         .binaryTarget(
             name: "SRTCDeepFilterNet",
-            url: "https://repo.open.seastart.cn/repository/vcs-releases/rtc-swift-deepfilternet-1.11.1.zip",
-            checksum: "fd38208a3408bb164d5d58bed4f40c70bd42c7792171923469a0550b8ac70352"
+            url: "https://repo.open.seastart.cn/repository/vcs-releases/rtc-swift-deepfilternet-1.11.2.zip",
+            checksum: "8e8f47ceff7f062cf302ac9429e89f007c294da414980e181f94eb807409798f"
         ),
         // 中转 target：把 SRTC（及 WebRTC）一并传递给只声明了降噪产品的接入方
         .target(
@@ -88,8 +88,8 @@ let package = Package(
         // 视觉插件本体，动态链接 SRTC.framework（不含 SRTC 的代码）。与 SRTC 同 tag 发布。
         .binaryTarget(
             name: "SRTCVisionKit",
-            url: "https://repo.open.seastart.cn/repository/vcs-releases/rtc-swift-visionkit-1.11.1.zip",
-            checksum: "dbff44b7333424bb0b53de086c63191ccd670f52060fcb606b0b1b2c51998272"
+            url: "https://repo.open.seastart.cn/repository/vcs-releases/rtc-swift-visionkit-1.11.2.zip",
+            checksum: "e2c0c7b3508bc4af23e4a2fb8c78a3bbb9da2eb59bc41c63b802d87d2f6e7a55"
         ),
         // 中转 target：把 SRTC（及 WebRTC）一并传递给只声明了视觉插件产品的接入方
         .target(

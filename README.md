@@ -2,6 +2,11 @@
 
 实时音视频通信 SDK，支持 iOS 16+ 与 macOS 12.3+。
 
+> ⚠️ **1.15.0 起，视觉插件 `SRTCVisionKit`（虚拟背景 / 人像打码）与变声插件 `SRTCVoiceChanger` 需要能力授权码。**
+> 已在用虚拟背景的接入方升级后若不设置授权码，功能照常工作，但画面右下角会带「SeaStart 未授权」水印；
+> 变声未授权时会周期性叠加提示音。用 `from:` 声明依赖的工程会自动升到本版，请先联系我们获取授权码。
+> 不使用这两个插件的工程不受影响。
+
 本仓库只包含分发清单，SDK 以预编译 XCFramework 形式提供。
 
 ## 集成
@@ -10,7 +15,7 @@
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/seastart/srtc-swift-sdk.git", from: "1.14.0"),
+    .package(url: "https://github.com/seastart/srtc-swift-sdk.git", from: "1.15.0"),
 ]
 ```
 
@@ -93,9 +98,31 @@ engine.audioCaptureProcessor = nil         // 卸载
 
 详细用法见文档站「AI 降噪」进阶实践页。
 
-## 视觉插件（可选，虚拟背景）
+## 实时变声插件（可选）
 
-`SRTCVisionKit` 产品提供虚拟背景（人像分割 + 背景虚化 / 替换），与 Web / Android / 鸿蒙同一份算法和模型，
+`SRTCVoiceChanger` 产品是实时变声（音高与共振峰独立可调，隐藏说话人原声），与 Web 变声插件同一份算法，
+不含降噪模型。给 App target 加依赖 `SRTCVoiceChanger`：
+
+```swift
+import SRTCVoiceChanger
+
+let vc = VoiceChangerProcessor(.deep)      // 音高 -4 半音、共振峰 ×0.88
+engine.audioCaptureProcessor = vc          // SDK 弱引用处理器，业务侧要自己持有 vc
+
+// 与 AI 降噪串联：先降噪后变声（AudioProcessorChain 在 SRTC 本体里）
+let chain = AudioProcessorChain([denoiser, vc])
+engine.audioCaptureProcessor = chain       // 同样要自己持有 chain
+```
+
+保密优先：变声开启时内核出错、或当前采样率建不出变声实例，输出**静音**而不是原声；
+只有 `vc.setEnabled(false)` 主动关闭时才直通原声。
+
+能力授权：`VoiceChangerProcessor(.deep, license: "SKL1.…")`，SDK 自动用当前连接的服务器地址与 Bundle ID 校验，
+`vc.licenseStatus` 查状态；未设置或无效时照常变声，但叠加提示音（第 2 秒起每 30 秒一声 1kHz）。
+
+## 视觉插件（可选，虚拟背景 / 人像打码）
+
+`SRTCVisionKit` 产品提供虚拟背景（人像分割 + 背景虚化 / 替换）与人像打码（马赛克 / 模糊），与 Web / Android / 鸿蒙同一份算法和模型，
 日后美颜等视觉能力也放在这里。iOS 与 macOS 都可用。给 App target 加依赖 `SRTCVisionKit`：
 
 ```swift
@@ -106,14 +133,18 @@ try vb.install()                      // 加载内置模型，百毫秒级，别
 engine.defaultVideoProcessors = [vb]  // 此后新建的摄像头轨道自动带上；未开启时零开销直通
 vb.setBlur(level: 5)                  // 或 vb.setBackgroundImage(image)
 try vb.setEnabled(true)
+vb.setAnonymize()                     // 人像打码：马赛克 5 档、只打人像；与虚化 / 换背景互斥，后设置的生效
 ```
+
+能力授权：`vb.setLicense("SKL1.…")`（虚化 / 换背景要含 `vb`，打码要含 `anon`），SDK 自动用当前连接的服务器地址与 Bundle ID 校验，
+`vb.licenseStatus("vb")` 查状态；未设置或无效时照常工作，画面右下角带「SeaStart 未授权」水印。
 
 1.10.x 及更早虚拟背景内置在 `SRTC` 里（`engine.installVirtualBackground()` 等），1.11.0 起拆成本插件，
 迁移见文档站更新日志。
 
 ## 版本
 
-当前版本 **1.14.0**（`SRTCBroadcastKit` **1.0.30**，与本包同 tag 发布，
+当前版本 **1.15.0**（`SRTCBroadcastKit` **1.0.31**，与本包同 tag 发布，
 两者始终配套，不需要也不应该单独指定版本）。
 
 | 平台 | 最低版本 |

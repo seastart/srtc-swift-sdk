@@ -59,8 +59,8 @@ let package = Package(
         // 预编译的 SDK 本体。`import SRTC` 导入的就是它。
         .binaryTarget(
             name: "SRTC",
-            url: "https://repo.open.seastart.cn/repository/vcs-releases/rtc-swift-sdk-1.18.1.zip",
-            checksum: "5b88734105eb455e033fbc8dfa301476806ce56e7a5473a91a06f22eb526eff6"
+            url: "https://repo.open.seastart.cn/repository/vcs-releases/rtc-swift-sdk-1.19.0.zip",
+            checksum: "192130f586e104fed67cd615f47cc5c7ee34a1066fe46a1fbbcfb482fbc0e66c"
         ),
         // 中转 target。binaryTarget 自己不能声明 dependencies，所以套一层普通 target
         // 把 WebRTC 依赖传递给使用方 —— 否则每个接入方都得自己再写一遍 WebRTC 依赖。
@@ -76,14 +76,14 @@ let package = Package(
         // 与 SRTC 同 tag 发布，两侧线传协议因此始终匹配。
         .binaryTarget(
             name: "SRTCBroadcastKit",
-            url: "https://repo.open.seastart.cn/repository/vcs-releases/rtc-swift-broadcastkit-1.0.39.zip",
-            checksum: "bd74fc025481d1b2f4807b8f8173d48ae23ca15c83c160ea2be523843a142afc"
+            url: "https://repo.open.seastart.cn/repository/vcs-releases/rtc-swift-broadcastkit-1.0.40.zip",
+            checksum: "b5a98671372bef6111609f326d5494c2b3e5b538afc58c91a68bf681290fc9fb"
         ),
         // AI 降噪插件本体，动态链接 SRTC.framework（不含 SRTC 的代码）。与 SRTC 同 tag 发布。
         .binaryTarget(
             name: "SRTCDeepFilterNet",
-            url: "https://repo.open.seastart.cn/repository/vcs-releases/rtc-swift-deepfilternet-1.18.1.zip",
-            checksum: "0756b6a5cbb0c5919bc73ee0ab15e343a0760e271031cdb9e67e902e0d6c36e3"
+            url: "https://repo.open.seastart.cn/repository/vcs-releases/rtc-swift-deepfilternet-1.19.0.zip",
+            checksum: "586b99f56e2eb88de6d9e1847f918129a3055bc81cb935503e6856bfbae52716"
         ),
         // 中转 target：把 SRTC（及 WebRTC）一并传递给只声明了降噪产品的接入方
         .target(
@@ -94,8 +94,8 @@ let package = Package(
         // 变声插件本体，动态链接 SRTC.framework（不含 SRTC 的代码），变声内核已静态链入。与 SRTC 同 tag 发布。
         .binaryTarget(
             name: "SRTCVoiceChanger",
-            url: "https://repo.open.seastart.cn/repository/vcs-releases/rtc-swift-voicechanger-1.18.1.zip",
-            checksum: "8d07b7ecfb485eb0b646bf1ed2eddade190765545689741ff65dc9f68a0545b5"
+            url: "https://repo.open.seastart.cn/repository/vcs-releases/rtc-swift-voicechanger-1.19.0.zip",
+            checksum: "82aa750b0b94c2554a6d73a3983ca5aa101ef1f1a3a037dd3cbcd258e1627a9f"
         ),
         // 中转 target：把 SRTC（及 WebRTC）一并传递给只声明了变声产品的接入方
         .target(
@@ -106,8 +106,8 @@ let package = Package(
         // 视觉插件本体，动态链接 SRTC.framework（不含 SRTC 的代码）。与 SRTC 同 tag 发布。
         .binaryTarget(
             name: "SRTCVisionKit",
-            url: "https://repo.open.seastart.cn/repository/vcs-releases/rtc-swift-visionkit-1.18.1.zip",
-            checksum: "42846e829bf1058926e6e94b150c05769743a1448a1ead28bc94fed0ad478036"
+            url: "https://repo.open.seastart.cn/repository/vcs-releases/rtc-swift-visionkit-1.19.0.zip",
+            checksum: "a3156847b8f55b87238079d6dfbd738147cf2c01692b939ca22758d8a5261486"
         ),
         // 中转 target：把 SRTC（及 WebRTC）一并传递给只声明了视觉插件产品的接入方
         .target(

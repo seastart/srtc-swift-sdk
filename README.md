@@ -15,7 +15,7 @@
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/seastart/srtc-swift-sdk.git", from: "1.18.1"),
+    .package(url: "https://github.com/seastart/srtc-swift-sdk.git", from: "1.19.0"),
 ]
 ```
 
@@ -144,7 +144,7 @@ vb.setAnonymize()                     // 人像打码：马赛克 5 档、只打
 
 ## 版本
 
-当前版本 **1.18.1**（`SRTCBroadcastKit` **1.0.39**，与本包同 tag 发布，
+当前版本 **1.19.0**（`SRTCBroadcastKit` **1.0.40**，与本包同 tag 发布，
 两者始终配套，不需要也不应该单独指定版本）。
 
 | 平台 | 最低版本 |

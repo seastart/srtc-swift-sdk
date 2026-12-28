@@ -15,7 +15,7 @@
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/seastart/srtc-swift-sdk.git", from: "1.22.0"),
+    .package(url: "https://github.com/seastart/srtc-swift-sdk.git", from: "1.23.0"),
 ]
 ```
 
@@ -84,7 +84,7 @@ iOS 默认的屏幕共享是**应用内采集**，只能采到 App 自己的画�
 
 ## AI 降噪插件（可选）
 
-`SRTCDeepFilterNet` 产品是基于 DeepFilterNet3 的 AI 降噪，与 Web 降噪插件同一份算法和模型。
+`SRTCDeepFilterNet` 产品是基于 DPDFNet 的 AI 降噪，与 Web 降噪插件同一份算法和模型。
 给 App target 加依赖 `SRTCDeepFilterNet`，挂到引擎上即生效：
 
 ```swift
@@ -144,7 +144,7 @@ vb.setAnonymize()                     // 人像打码：马赛克 5 档、只打
 
 ## 版本
 
-当前版本 **1.22.0**（`SRTCBroadcastKit` **1.0.43**，与本包同 tag 发布，
+当前版本 **1.23.0**（`SRTCBroadcastKit` **1.0.44**，与本包同 tag 发布，
 两者始终配套，不需要也不应该单独指定版本）。
 
 | 平台 | 最低版本 |
